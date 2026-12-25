@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ url_for('add_note') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <textarea name="body" maxlength="2000" required placeholder="Write a note..."></textarea>
+  <button>Add note</button>
+</form>
+<ul class="notes">
+  {% for note in notes %}
+  <li>
+    <p>{{ note.body }}</p>
+    <small>{{ note.created }}</small>
+    <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button>Delete</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No notes yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

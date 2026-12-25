@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets must never be committed
+.env
+*.env
+secrets/
+*.pem
+*.key
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
